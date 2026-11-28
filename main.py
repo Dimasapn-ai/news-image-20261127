@@ -327,6 +327,30 @@ def icon_flags(pg, x, y):
     pg.dot(x + 41, y + 66, 2.6, INK)
     pg.dot(x + 51, y + 66, 2.6, INK)
 
+def draw_plane(pg, x, y):
+    """A grounded jet with a red cross over it (Europe's airline wave)."""
+    pg.fill_poly([(x + 6, y + 52), (x + 62, y + 52), (x + 86, y + 40),
+                  (x + 88, y + 48), (x + 70, y + 62), (x + 14, y + 62)],
+                 SLATE)
+    pg.fill_poly([(x + 40, y + 52), (x + 56, y + 30), (x + 66, y + 30),
+                  (x + 58, y + 52)], SLATE)
+    pg.fill_poly([(x + 12, y + 52), (x + 4, y + 34), (x + 14, y + 34),
+                  (x + 22, y + 52)], SLATE)
+    for wx in range(20, 78, 11):
+        pg.dot(x + wx, y + 55, 2.4, PAPER)
+    pg.stroke(x + 30, y + 78, x + 64, y + 78, INK, 3.0)
+    pg.stroke(x + 66, y + 14, x + 84, y + 32, CRIMSON, 4.4)
+    pg.stroke(x + 84, y + 14, x + 66, y + 32, CRIMSON, 4.4)
+
+
+def draw_wave_marks(pg, x, y, n=5):
+    """A row of short wave ticks used as a divider under the lead art."""
+    for i in range(n):
+        bx = x + i * 26
+        pg.stroke(bx, y, bx + 8, y - 5, NAVY, 2.2)
+        pg.stroke(bx + 8, y - 5, bx + 16, y, NAVY, 2.2)
+
+
 # ---------------------------------------------------------------- front page
 def story_block(pg, x, y, w, kicker, headline, deck, icon):
     icon(pg, x + 2, y + 6)
@@ -369,6 +393,7 @@ def compose():
     pg.say(M, 492, "SECOND SHIP DISABLED IN THE BLOCKADE.", 2.1, CRIMSON, bold=True)
     pg.stroke(636, 178, 636, 528, HAIRLINE, 2.0)
     draw_ship_scene(pg, 818, 300)
+    draw_wave_marks(pg, 752, 428, 5)
     pg.say(818, 452, "PACIFIC ARCHER, STOPPED AT SEA", 1.9, SLATE, align="center")
     pg.box(M, 534, R - M, 2.0, INK)
 
